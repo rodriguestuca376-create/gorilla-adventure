@@ -21,7 +21,7 @@ func criar_braco(lado):
     braco.position = Vector3(lado * 0.75, 0.75, -0.15)
     add_child(braco)
 
-    criar_parte_em(braco, Vector3(0, -0.1, 0), Vector3(0.32, 1.1, 0.32), Color(0.045, 0.045, 0.055))
+    criar_parte_em(braco, "Braco", Vector3(0, -0.1, 0), Vector3(0.32, 1.1, 0.32), Color(0.045, 0.045, 0.055))
 
     var mao = Node3D.new()
     mao.position = Vector3(lado * 0.1, -0.63, -0.2)
@@ -29,7 +29,7 @@ func criar_braco(lado):
     mao.lado = lado
     braco.add_child(mao)
 
-    criar_parte_em(mao, Vector3.ZERO, Vector3(0.42, 0.22, 0.42), Color(0.045, 0.045, 0.055))
+    criar_parte_em(mao, "Mao", Vector3.ZERO, Vector3(0.42, 0.22, 0.42), Color(0.045, 0.045, 0.055))
 
 func criar_olhos():
     for lado in [-1, 1]:
@@ -46,8 +46,9 @@ func criar_parte(nome, posicao, tamanho, cor):
     add_child(parte)
     partes.append(parte)
 
-func criar_parte_em(pai, posicao, tamanho, cor):
+func criar_parte_em(pai, nome, posicao, tamanho, cor):
     var parte = MeshInstance3D.new()
+    parte.name = nome
     parte.position = posicao
     parte.scale = tamanho
     parte.mesh = SphereMesh.new()
