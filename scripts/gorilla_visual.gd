@@ -62,17 +62,26 @@ func aplicar_material(parte, cor):
 
 func ativar_lava():
     modo_lava = true
+
     for parte in partes:
         if parte.name in ["Corpo", "Braco", "Mao", "Cabeca"]:
             var material = StandardMaterial3D.new()
             material.albedo_color = Color(0.12, 0.035, 0.015)
-            material.emission_enabled = true
-            material.emission = Color(1.0, 0.18, 0.015)
-            material.emission_energy_multiplier = 1.5
             parte.material_override = material
+
+    if get_node_or_null("RachadurasDeLava") == null:
+        var rachaduras = Node3D.new()
+        rachaduras.name = "RachadurasDeLava"
+        rachaduras.set_script(load("res://scripts/lava_cracks.gd"))
+        add_child(rachaduras)
 
 func desativar_lava():
     modo_lava = false
+
+    var rachaduras = get_node_or_null("RachadurasDeLava")
+    if rachaduras:
+        rachaduras.queue_free()
+
     for parte in partes:
         if parte.name in ["Corpo", "Braco", "Mao", "Cabeca"]:
             aplicar_material(parte, Color(0.045, 0.045, 0.055))
