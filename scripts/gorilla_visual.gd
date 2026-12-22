@@ -18,7 +18,7 @@ func criar_braco(lado):
     braco.position = Vector3(lado * 0.75, 0.75, -0.15)
     add_child(braco)
 
-    criar_parte_em(braco, Vector3.ZERO, Vector3(0.32, 1.1, 0.32), Color(0.045, 0.045, 0.055))
+    criar_parte_em(braco, Vector3(0, -0.1, 0), Vector3(0.32, 1.1, 0.32), Color(0.045, 0.045, 0.055))
 
     var mao = Node3D.new()
     mao.position = Vector3(lado * 0.1, -0.63, -0.2)
@@ -37,26 +37,20 @@ func criar_parte(nome, posicao, tamanho, cor):
     var parte = MeshInstance3D.new()
     parte.name = nome
     parte.position = posicao
-    parte.mesh = criar_esfera(tamanho)
+    parte.scale = tamanho
+    parte.mesh = SphereMesh.new()
     aplicar_material(parte, cor)
     add_child(parte)
 
 func criar_parte_em(pai, posicao, tamanho, cor):
     var parte = MeshInstance3D.new()
     parte.position = posicao
-    parte.mesh = criar_esfera(tamanho)
+    parte.scale = tamanho
+    parte.mesh = SphereMesh.new()
     aplicar_material(parte, cor)
     pai.add_child(parte)
 
-func criar_esfera(tamanho):
-    var mesh = SphereMesh.new()
-    mesh.radius = 0.5
-    mesh.height = 1.0
-    mesh.resource_local_to_scene = true
-    return mesh
-
 func aplicar_material(parte, cor):
-    parte.scale = parte.scale
     var material = StandardMaterial3D.new()
     material.albedo_color = cor
     parte.material_override = material
