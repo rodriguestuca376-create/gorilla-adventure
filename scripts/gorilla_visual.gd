@@ -3,6 +3,9 @@ extends Node3D
 
 const CONTROLADOR_MAO = preload("res://scripts/hand_controller.gd")
 
+var modo_lava = false
+var partes = []
+
 func _ready():
     criar_parte("Corpo", Vector3(0, 0.9, 0), Vector3(0.9, 1.1, 0.55), Color(0.045, 0.045, 0.055))
     criar_parte("Peito", Vector3(0, 1.0, -0.29), Vector3(0.65, 0.75, 0.12), Color(0.55, 0.55, 0.58))
@@ -41,6 +44,7 @@ func criar_parte(nome, posicao, tamanho, cor):
     parte.mesh = SphereMesh.new()
     aplicar_material(parte, cor)
     add_child(parte)
+    partes.append(parte)
 
 func criar_parte_em(pai, posicao, tamanho, cor):
     var parte = MeshInstance3D.new()
@@ -49,8 +53,26 @@ func criar_parte_em(pai, posicao, tamanho, cor):
     parte.mesh = SphereMesh.new()
     aplicar_material(parte, cor)
     pai.add_child(parte)
+    partes.append(parte)
 
 func aplicar_material(parte, cor):
     var material = StandardMaterial3D.new()
     material.albedo_color = cor
     parte.material_override = material
+
+func ativar_lava():
+    modo_lava = true
+    for parte in partes:
+        if parte.name in ["Corpo", "Braco", "Mao", "Cabeca"]:
+            var material = StandardMaterial3D.new()
+            material.albedo_color = Color(0.12, 0.035, 0.015)
+            material.emission_enabled = true
+            material.emission = Color(1.0, 0.18, 0.015)
+            material.emission_energy_multiplier = 1.5
+            parte.material_override = material
+
+func desativar_lava():
+    modo_lava = false
+    for parte in partes:
+        if parte.name in ["Corpo", "Braco", "Mao", "Cabeca"]:
+            aplicar_material(parte, Color(0.045, 0.045, 0.055))
