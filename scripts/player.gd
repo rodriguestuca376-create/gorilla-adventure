@@ -11,6 +11,7 @@ var modo_movimento = ModoMovimento.TRADICIONAL
 const VELOCIDADE = 7.0
 const PULO = 5.0
 const GRAVIDADE = 15.0
+const FORCA_BRACOS = 0.12
 
 var impulso_bracos = Vector3.ZERO
 var movimento_mouse = Vector2.ZERO
@@ -25,6 +26,9 @@ func _unhandled_input(event):
 func _physics_process(delta):
     if not is_on_floor():
         velocity.y -= GRAVIDADE * delta
+    else:
+        if velocity.y < 0:
+            velocity.y = 0
 
     if modo_movimento == ModoMovimento.TRADICIONAL:
         movimentar_tradicional()
@@ -51,15 +55,18 @@ func movimentar_tradicional():
         velocity.y = PULO
 
 func movimentar_bracos():
+    var impulso = Vector3.ZERO
+
     if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-        impulso_bracos.x -= movimento_mouse.x * 0.015
-        impulso_bracos.z += movimento_mouse.y * 0.015
+        impulso.x -= movimento_mouse.x * FORCA_BRACOS
+        impulso.z += movimento_mouse.y * FORCA_BRACOS
 
     if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-        impulso_bracos.x += movimento_mouse.x * 0.015
-        impulso_bracos.z += movimento_mouse.y * 0.015
+        impulso.x += movimento_mouse.x * FORCA_BRACOS
+        impulso.z += movimento_mouse.y * FORCA_BRACOS
 
-    velocity.x += impulso_bracos.x
-    velocity.z += impulso_bracos.z
+    velocity.x += impulso.x
+    velocity.z += impulso.z
 
-    impulso_bracos = Vector3.ZERO
+    velocity.x = move_toward(velocity.x, 0, 0.08)
+    velocity.z = move_toward(velocity.z, 0, 0.08)
