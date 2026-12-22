@@ -1,0 +1,39 @@
+
+name: Gerar Gorilla Adventure para PC e Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  gerar-jogo:
+    name: Compilar jogos
+    runs-on: ubuntu-latest
+
+    container:
+      image: barichello/godot-ci:4.4.1
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar pastas
+        run: mkdir -p build
+
+      - name: Importar projeto Godot
+        run: godot --headless --editor --path . --import
+
+      - name: Gerar versão Windows
+        run: godot --headless --path . --export-release "Windows Desktop" build/GorillaAdventure.exe
+
+      - name: Gerar versão Android
+        run: godot --headless --path . --export-release "Android" build/GorillaAdventure.apk
+
+      - name: Disponibilizar downloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gorilla-Adventure-PC-e-Android
+          path: build/
+          if-no-files-found: error
