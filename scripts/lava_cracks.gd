@@ -2,16 +2,20 @@
 extends Node3D
 
 func _ready():
+    criar_rachaduras()
+
+func criar_rachaduras():
     var cor_lava = Color(1.0, 0.16, 0.015)
 
-    for i in range(18):
+    for i in range(30):
         var rachadura = MeshInstance3D.new()
-        var mesh = BoxMesh.new()
+        rachadura.name = "Rachadura"
 
+        var mesh = BoxMesh.new()
         mesh.size = Vector3(
-            randf_range(0.04, 0.12),
-            randf_range(0.18, 0.42),
-            0.025
+            randf_range(0.025, 0.07),
+            randf_range(0.12, 0.35),
+            0.035
         )
 
         rachadura.mesh = mesh
@@ -20,15 +24,16 @@ func _ready():
         material.albedo_color = cor_lava
         material.emission_enabled = true
         material.emission = cor_lava
-        material.emission_energy_multiplier = 2.5
+        material.emission_energy_multiplier = 3.5
 
         rachadura.material_override = material
 
         rachadura.position = Vector3(
-            randf_range(-0.4, 0.4),
-            randf_range(0.3, 1.7),
-            -0.35
+            randf_range(-0.42, 0.42),
+            randf_range(0.25, 1.55),
+            -0.37
         )
 
-        rachadura.rotation.z = randf_range(-0.8, 0.8)
+        rachadura.rotation.z = randf_range(-1.0, 1.0)
+
         add_child(rachadura)
