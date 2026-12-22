@@ -1,6 +1,9 @@
 
 extends Node3D
 
+var jogador_cena = preload("res://scenes/player.tscn")
+var configuracoes_script = preload("res://scripts/settings.gd")
+
 func _ready():
     criar_chao()
     criar_arvores()
@@ -8,20 +11,31 @@ func _ready():
     criar_luz()
 
 func criar_chao():
+    var corpo = StaticBody3D.new()
+    corpo.position.y = -0.5
+
+    var colisao = CollisionShape3D.new()
+    var forma = BoxShape3D.new()
+    forma.size = Vector3(60, 1, 60)
+    colisao.shape = forma
+    corpo.add_child(colisao)
+
     var chao = MeshInstance3D.new()
     var mesh = BoxMesh.new()
     mesh.size = Vector3(60, 1, 60)
     chao.mesh = mesh
-    chao.position.y = -0.5
 
     var material = StandardMaterial3D.new()
     material.albedo_color = Color(0.18, 0.42, 0.16)
     chao.material_override = material
-    add_child(chao)
+    corpo.add_child(chao)
+
+    add_child(corpo)
 
 func criar_arvores():
     for i in range(18):
         var arvore = Node3D.new()
+
         var tronco = MeshInstance3D.new()
         var tronco_mesh = CylinderMesh.new()
         tronco_mesh.top_radius = 0.25
@@ -55,26 +69,16 @@ func criar_arvores():
         add_child(arvore)
 
 func criar_jogador():
-    var jogador = MeshInstance3D.new()
-    var corpo = CapsuleMesh.new()
-    corpo.radius = 0.55
-    corpo.height = 1.8
-    jogador.mesh = corpo
-    jogador.position = Vector3(0, 1, 0)
-
-    var material = StandardMaterial3D.new()
-    material.albedo_color = Color(0.35, 0.12, 0.65)
-    jogador.material_override = material
+    var jogador = jogador_cena.instantiate()
+    jogador.position = Vector3(0, 0, 0)
     add_child(jogador)
+
+    var configuracoes = configuracoes_script.new()
+    add_child(configuracoes)
+    configuracoes.configurar(jogador)
 
 func criar_luz():
     var luz = DirectionalLight3D.new()
     luz.rotation_degrees = Vector3(-50, -30, 0)
     luz.light_energy = 1.2
     add_child(luz)
-
-    var camera = Camera3D.new()
-    camera.position = Vector3(0, 5, 10)
-    camera.rotation_degrees = Vector3(-20, 0, 0)
-    camera.current = true
-    add_child(camera)
